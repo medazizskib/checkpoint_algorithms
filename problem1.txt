@@ -1,0 +1,35 @@
+Algorithm SumDistinct
+Variables
+    A, B : array of integer
+    i, j : integer
+    sum : integer
+    found : boolean
+Begin
+    sum ← 0
+
+    For i from 0 to length(A)-1 do
+        found ← false
+        For j from 0 to length(B)-1 do
+            If A[i] = B[j] then
+                found ← true
+            EndIf
+        EndFor
+        If found = false then
+            sum ← sum + A[i]
+        EndIf
+    EndFor
+
+    For j from 0 to length(B)-1 do
+        found ← false
+        For i from 0 to length(A)-1 do
+            If B[j] = A[i] then
+                found ← true
+            EndIf
+        EndFor
+        If found = false then
+            sum ← sum + B[j]
+        EndIf
+    EndFor
+
+    Write(sum)
+End

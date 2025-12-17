@@ -1,0 +1,42 @@
+Procedure dot_product(v1, v2, n, ps)
+Variables
+    i : integer
+Begin
+    ps ← 0
+    For i from 0 to n-1 do
+        ps ← ps + v1[i] * v2[i]
+    EndFor
+End
+
+
+Algorithm OrthogonalVectors
+Variables
+    v1, v2 : array of real
+    n : integer
+    ps : real
+Begin
+    Read(n)
+    Read(v1)
+    Read(v2)
+
+    Call dot_product(v1, v2, n, ps)
+
+    If ps = 0 then
+        Write("Orthogonal")
+    Else
+        Write("Not Orthogonal")
+    EndIf
+End
+
+
+Function dot_product(v1, v2, n) : real
+Variables
+    i : integer
+    ps : real
+Begin
+    ps ← 0
+    For i from 0 to n-1 do
+        ps ← ps + v1[i] * v2[i]
+    EndFor
+    Return ps
+End
